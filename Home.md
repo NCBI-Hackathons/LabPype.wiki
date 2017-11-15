@@ -6,7 +6,7 @@ As a software, LabPype helps you efficiently create highly interactive workflows
 
 As a framework, LabPype tries to minimize the efforts needed to make new widgets. It handles things such as GUI, resource management, workflow logic, etc., that are universal in pipeline software. It exposes two main base classes, "widget" and "dialog", to developers. The base widget class knows how to act in a workflow. Developers just need to subclass it, specify a few attributes, and implement the task it does, or wrap a function that's already implemented. Each widget may have an associated dialog for interaction. The base dialog class has many APIs for easy creation of various UI elements.
 
-To get started, see [[How to install|internal-ref]] and [[How to use|internal-ref]]. To make your own widgets, see [[How to make widget|internal-ref]].
+To get started, see [[How to install|How-to-install]] and [[How to use|How-to-use]]. To make your own widgets, see [[How to develop|How-to-develop]].
 
 The concept of LabPype
 ---
