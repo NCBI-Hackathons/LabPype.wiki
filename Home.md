@@ -1,6 +1,3 @@
-Welcome to the LabPype wiki!
-***
-
 What is LabPype?
 ---
 LabPype is both a software and a framework.
