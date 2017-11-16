@@ -1,4 +1,6 @@
 * [[Home|home]]
 * [[How to install|How-to-install]]
 * [[How to use|How-to-use]]
+    * [[Default workspace|How-to-use#use-in-default-workspace]]
+    * [[Specify workspace|How-to-use#use-in-specified-workspace]]
 * [[How to develop|How-to-develop]]
