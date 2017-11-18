@@ -30,7 +30,7 @@ The interface
 [[images/u1.png]]
 
 * Canvas - where you draw the pipeline and interact with the widgets.
-* Tool - basic functions including such as load & save, and function for organizing the canvas.
+* Tool - basic functions such as load & save, and function for organizing the canvas.
 * Widget - where you find all the widgets you have installed.
 * Harbor - dialogs that are docked appear here
 * Misc. - for now, it only logs the result of tasks. (More features are coming)
@@ -40,3 +40,21 @@ At this point, we do not have any widgets installed. To get started, we will dow
 
 A simple demo
 ---
+
+[[Download the demo|https://github.com/NCBI-Hackathons/LabPype/tree/master/demo]]
+
+These files are:
+
+    ToyWidgetSet.zip - The toy widget set
+    demo.pa - A project save file that contains both the scheme and data
+    demo.pas - A scheme save file that contains only scheme
+    demo.py - A shortcut for you to start LabPype easily
+
+Let's put all these files in a folder called `demo`, then start LabPype:
+```
+cd demo
+python demo.py
+```
+Click this button in the widget panel to invoke the widget manage dialog:
+
+
