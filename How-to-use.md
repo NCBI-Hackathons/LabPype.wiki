@@ -58,4 +58,28 @@ Click this button [[images/u2.png]] in the widget panel to invoke the widget man
 
 [[images/u3.png]]
 
+Here you can add/delete widgets, download widgets, and manage groups.
+
+Now click the button [[images/u4.png]] and install the file `ToyWidgetSet.zip`.
+
+If you see this dialog, it means you have successfully installed the first widget set for your LabPype!
+
+[[images/u5.png]]
+
+Your widget manage dialog should look like this now. Click OK.
+
+[[images/u6.png]]
+
+Now you can see the widgets you just installed in the widget panel. Try to drag them to the canvas and link them using those small rectangles (anchors).
+
+Next, let's try to load some files. Click this [[images/u7.png]] in the tool panel, then in the dialog that showed up, click [[images/u8.png]] and choose the file `demo.pa`. Click OK to load the file. Your canvas should look like this now:
+
+[[images/u9.png]]
+
+Let's double click the rightmost `summer` to invoke its own dialog, then try all the buttons!
+
+[[images/u10.png]]
+
+What's next
+---
 
