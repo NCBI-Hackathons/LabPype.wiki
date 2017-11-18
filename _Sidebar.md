@@ -3,4 +3,6 @@
 * [[How to use|How-to-use]]
     * [[Default workspace|How-to-use#use-in-default-workspace]]
     * [[Specify workspace|How-to-use#use-in-specified-workspace]]
+    * [[The interface|How-to-use#the-interface]]
+    * [[A simple demo|How-to-use#a-simple-demo]]
 * [[How to develop|How-to-develop]]

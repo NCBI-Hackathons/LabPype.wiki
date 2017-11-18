@@ -28,3 +28,15 @@ Then run the `pyw` file. You will see several files and folders are created in t
 The interface
 ---
 [[images/u1.png]]
+
+* Canvas - where you draw the pipeline and interact with the widgets.
+* Tool - basic functions including such as load & save, and function for organizing the canvas.
+* Widget - where you find all the widgets you have installed.
+* Harbor - dialogs that are docked appear here
+* Misc. - for now, it only logs the result of tasks. (More features are coming)
+
+At this point, we do not have any widgets installed. To get started, we will download a toy widget set in the next section.
+
+
+A simple demo
+---
