@@ -13,6 +13,7 @@ If you don't want the terminal to show up, you can run LabPype with `pythonw`. F
 
 Use in specified workspace
 ---
+
 LabPype allows you to have multiple instances of LabPype that each has its own workspace. This way, each instance can have its own installed widget sets and program settings.
 
 For example, if you want to run LabPype in a folder called `cloning`, create a `pyw` file in the folder and add the following:
@@ -23,3 +24,7 @@ App = labpype.App(path=os.path.dirname(os.path.realpath(__file__)))
 App.Start()
 ```
 Then run the `pyw` file. You will see several files and folders are created in this folder.
+
+The interface
+---
+[[images/u1.png]]
