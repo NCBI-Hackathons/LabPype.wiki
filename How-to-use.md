@@ -1,4 +1,4 @@
-Use in default workspace
+Start LabPype
 ---
 
 To run LabPype, simply type the command:
@@ -11,8 +11,7 @@ If you don't want the terminal to show up, you can run LabPype with `pythonw`. F
 
     pythonw.exe -m labpype.__init__
 
-Use in specified workspace
----
+#### Use in specified workspace
 
 LabPype allows you to have multiple instances of LabPype that each has its own workspace. This way, each instance can have its own installed widget sets and program settings.
 
@@ -55,6 +54,8 @@ Let's put all these files in a folder called `demo`, then start LabPype:
 cd demo
 python demo.py
 ```
-Click this button in the widget panel to invoke the widget manage dialog:
+Click this button [[images/u2.png]] in the widget panel to invoke the widget manage dialog:
+
+[[images/u3.png]]
 
 
