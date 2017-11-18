@@ -1,6 +1,6 @@
 What is LabPype?
 ---
-LabPype is both a software and a framework.
+LabPype is a software and a framework.
 
 As a software, LabPype helps you efficiently create highly interactive workflows. It is based on the idea that a workflow consists of a series of widgets, each representing a type of data or task that can be executed. LabPype lets you reuse the tasks or data in a previous workflow to construct new workflows with minimal repetition. When designing your lab tasks, whether dry or wet, you can benefit from using LabPype with a suitable set of widgets. [Here you can find some examples](https://ncbi-hackathons.github.io/LabPype/). 
 
@@ -23,11 +23,11 @@ Features
 * Sharable. Workflows can be shared.
 
 **For developers**
-* Subclassing of `Widget.py` and `Dialog.py` is simple and flexible. (see `demo.py` and `builtin.py`)
-* Widget tasks can run in parallel using either multithreading or multiprocess. (see `demo.py`)
+* Subclassing of `Widget.py` and `Dialog.py` is simple and flexible.
+* Widget tasks can run in parallel using either multithreading or multiprocess.
 * Dialogs can be generated automatically, meaning no coding needed for the look and interaction of dialogs.
 * Builtin widgets are growing!
 * Builtin data fields are growing!
-* GUI is fully implemented and is ready to use. Color/font/image are customizable. (see `resource.py`)
-* Software localization is as simple as editing a txt file. (see `locale.py`).
+* GUI is fully implemented and is ready to use. Color/font/image are customizable.
+* Software localization is as simple as editing a txt file.
 
