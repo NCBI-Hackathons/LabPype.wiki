@@ -23,7 +23,7 @@ Features
 * Sharable. Workflows can be shared.
 
 **For developers**
-* Subclassing of `Widget.py` and `Dialog.py` is simple and flexible.
+* Subclassing of `Widget` and `Dialog` is simple and flexible.
 * Widget tasks can run in parallel using either multithreading or multiprocess.
 * Dialogs can be generated automatically, meaning no coding needed for the look and interaction of dialogs.
 * Builtin widgets are growing!
