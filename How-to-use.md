@@ -91,4 +91,4 @@ What's next
 
 The more widget sets there are, the more useful LabPype will be for you. At this early stage of LabPype, here are the things you can do next:
 * If you can code, see [[How to develop|how-to-develop]]. As a framework, LabPype has lots of features that simplify the making of widgets. Then you can enjoy using your own widgets! Also, it would be nice if you can share your widgets.
-* Even if you cannot code, you can still help LabPype grow. Share with us what features you would want to see, and what kind of widgets can help you with your tasks.
+* If you cannot code, you can help LabPype grow by sharing with us what new features you would want to see, and what kind of widgets can help you with your tasks.
