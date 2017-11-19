@@ -51,29 +51,29 @@ I strongly suggest that you take a look at the code in the [[ToyWidgetSet|how-to
 
 ### An example
 
-So far, we haven't talked about what are the purposes of widget and anchor. We will use the following example to demonstrate the concept. Suppose we have a task that goes like this: we want to generate the vocabulary of an input text, then display the vocabulary. To represent the task in LabPype, we need three widgets:
+So far, we haven't talked about what are the purposes of widget and anchor. We will use the following example to demonstrate the concept. Suppose we have a task that goes like this: we want to generate the vocabulary of an input text, then display the vocabulary. To perform this task in LabPype, we need three widgets:
 
 [[images/d2.png]]
 
-* `Input Text` - lets us directly enter text through its dialog and send the text to downstream widgets. This type of input that is directly from the widget itself is called `INTERNAL`. The output is called `OUTGOING`.
-* `Extract Vocabulary` - accepts a text like input, extract all the unique words, and send the word list to its downstream widgets. This type of input that is from upstream widget is called `INCOMING`.
-* `Display Vocabulary` - accepts a word list and displays it.
+* `InputText` - lets us directly enter text through its dialog and send the text to downstream widgets. This type of input directly from the widget itself is called `INTERNAL`. The output is called `OUTGOING`.
+* `ExtractVocabulary` - accepts a text like input, extract all the unique words, and send the word list to its downstream widgets. This type of input from upstream widget is called `INCOMING`.
+* `DisplayVocabulary` - accepts a word list and displays it.
 
-Basically, a widget represents either some data, a task, or visualization of some output. It can, of course, represent more and can have combined functions. For example, we can merge the `Input Text` and `Extract Vocabulary` widgets to a new one that directly takes input from its dialog and generate vocabulary for downstream widgets. We can even merge all three of them. You might ask, why do we still need a pipeline? All we need is a single function that does all the things.
+Basically, a widget represents some data, a task, or visualization of some output. It can, of course, represent more and have combined functions. For example, we can merge the `InputText` and `ExtractVocabulary` widgets into a new one that directly takes input from its dialog and generates vocabulary for downstream widgets. We can even merge all three of them. You might ask, why do we still need a pipeline? All we need is a single function that does all the things.
 
 The idea is that, by splitting problems into atomic data types and tasks, we can achieve maximum reusability and flexibility. To elaborate, consider things we can do with the three example widgets:
-1. We can reuse the text in `Input Text` for other tasks.
-2. We can use the vocabulary from `Extract Vocabulary` for other tasks, instead of just showing it in `Display Vocabulary`. For example, we can connect it to a widget that saves a list of words to a file.
-3. We can use other ways to provide input for `Extract Vocabulary`. For example, the text can be from a widget that loads a `.txt` file.
+1. We can reuse the text in `InputText` for other tasks.
+2. We can use the vocabulary from `ExtractVocabulary` for tasks other than showing it in `DisplayVocabulary`. For example, we can connect it to a widget that saves a list of words to a file.
+3. We can use other ways to provide input for `ExtractVocabulary`. For example, the text can be from a widget that loads a `.txt` file.
 
-Connections between widgets are made by linking the anchors (small rectangles or diamonds around the widgets). A white anchor is for input, while a cyan one is for output. Rectangle anchor allows multiple connections, while diamond anchor allows a single connection. The following rules determine if two anchors can connect:
+Connections between widgets are made by linking the anchors (small rectangles or diamonds around the widgets). A white anchor is for input, while a cyan one is for output. A rectangle anchor allows multiple connections, while a diamond anchor allows a single connection. The following rules determine if two anchors can connect:
 1. One of them is for input, the other is for output, i.e., they have different directions.
 2. Connecting them won't create a circular reference.
-3. The connection between the data types of them is legit.
+3. The connection between their data types is legit.
 
-Again, subclassing `Anchor` is not necessary except that you want to change some behaviors (e.g., allow circular reference). To define legit connections, subclass `ANCHOR_REGULAR` to create anchor types, then provide a list of legit connections between them.
+Again, subclassing `Anchor` is not necessary unless you want to change some behaviors (e.g., allow circular reference). To define legit connections, subclass `ANCHOR_REGULAR` to create anchor types, then provide a list of legit connections between them.
 
-For `Input Text`, create `ANCHOR_TEXT` for the output. For `Extract Vocabulary`, create `ANCHOR_TEXT_LIKE` for the input and `ANCHOR_VOCABULARY` for the output. For `Display Vocabulary`, just use the same `ANCHOR_VOCABULARY` anchor type:
+For `InputText`, create `ANCHOR_TEXT` for the output. For `ExtractVocabulary`, create `ANCHOR_TEXT_LIKE` for the input and `ANCHOR_VOCABULARY` for the output. For `DisplayVocabulary`, just use the same `ANCHOR_VOCABULARY` anchor type:
 ```python
 class ANCHOR_TEXT(ANCHOR_REGULAR): pass
 class ANCHOR_TEXT_LIKE(ANCHOR_REGULAR): pass
@@ -88,7 +88,7 @@ ANCHORS = [
 ]
 ```
 
-Each tuple in the `ANCHORS` represents a legit connection. The first element is a bool value that tells LabPype if the reverse direction between them is allowed. The second and the third elements are the anchor type for the output and the input, respectively. Therefore, `(False, ANCHOR_TEXT, ANCHOR_TEXT_LIKE)` means a connection from an output anchor of type `ANCHOR_TEXT` to an input anchor of type `ANCHOR_TEXT_LIKE` is allowed, while a connection from an output anchor of type `ANCHOR_TEXT_LIKE` to an input anchor of type `ANCHOR_TEXT` is not allowed.
+Each tuple in the `ANCHORS` represents a legit connection. The first element is a Boolean value that tells LabPype if the reverse direction between the anchor types is allowed. The second and the third elements are the anchor types for the output and the input respectively. Therefore, `(False, ANCHOR_TEXT, ANCHOR_TEXT_LIKE)` means a connection from an output anchor of type `ANCHOR_TEXT` to an input anchor of type `ANCHOR_TEXT_LIKE` is allowed, while a connection from an output anchor of type `ANCHOR_TEXT_LIKE` to an input anchor of type `ANCHOR_TEXT` is not allowed.
 
 Then, in the `__init__.py`, tell LabPype what widgets are in this widget package:
 ```python
@@ -100,7 +100,7 @@ WIDGETS = [
 ]
 ```
 
-The first element of `WIDGETS` is the group name. After that, each tuple has two or three elements: color in hex format, the widget class, and an optional absolute path to the image to be used as the icon.
+The first element of `WIDGETS` is the group name. After that, each tuple has two or three elements: color in hex format, the widget class, and an optional relative path of the image to be used as the icon.
 
 Now you understand how LabPype works. Try to build some widgets with the help of [[Class Reference|class-reference]].
 
