@@ -8,5 +8,8 @@
 * [[How to develop|how-to-develop]]
     * [[Overview|how-to-develop#overview]]
     * [[Basic|how-to-develop#basic]]
+        * [[Package Structure|how-to-develop#package-structure]]
+        * [[General Steps|how-to-develop#general-steps]]
+        * [[An Example|how-to-develop#an-example]]
     * [[Advanced|how-to-develop#advanced]]
 * [[Class Reference|class-reference]]
