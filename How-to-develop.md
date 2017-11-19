@@ -15,7 +15,7 @@ Classes in blue are the ones provided by LabPype:
 * `Anchor` - It is used for building connections between widgets.
 * `Dialog` - The superclass of all dialogs that are associated with widgets. It has many useful functions to make it simple for us to create dialogs.
 
-Classes in green are the ones we would normally subclass. Subclass the `Widget` class, then specify a few class attributes and implement the task, we get a new widget. Among the class attributes, `INCOMING` and `OUTGOING` are the ones that specify the data type for input and output. They are by default instances of `Anchor`, which we do not need to subclass in most cases. Another attribute `DIALOG` specifies what dialog class should be used for interacting with this widget. If the widget is simple enough, then a dialog can be generated automatically by introspection. In this case, the base class `Dialog` will be assigned to the widget. To start, see section [[Basic|how-to-develop#basic]]
+Classes in green are the ones we would normally subclass. Subclass the `Widget` class, then specify a few class attributes and implement the task, we get a new widget. Among the class attributes, `INCOMING` and `OUTGOING` are the ones that specify the data type for input and output. They are by default instances of `Anchor`, which we do not need to subclass in most cases. However, each anchor should have an attribute that specifies the data type this anchor transmit. This attribute is called anchor type. Another attribute `DIALOG` specifies what dialog class should be used for interacting with this widget. If the widget is simple enough, then a dialog can be generated automatically by introspection. In this case, the base class `Dialog` will be assigned to the widget. To start, see section [[Basic|how-to-develop#basic]].
 
 Classes in yellow are the ones that we only subclass when more flexibility is needed. For example, we can create a new subclass of `BaseWidget` that is an 8-state state machine, so that it can have more complicated behaviors. By subclassing the `Anchor`, we can change how connections are made and used in the workflow. See section [[Advanced|how-to-develop#advanced]] for more details.
 
@@ -40,9 +40,9 @@ pkgPath = os.path.dirname(os.path.realpath(__file__))
 ```
 
 ### General Steps
-Here are the general steps for making a widget package. For more details, see [[Class Reference|class-reference]].
-1. Create the file structure as mentions before.
-2. In the `widget.py`, first define data types (also called anchor types) by subclassing `ANCHOR_REGULAR` (from `labpype.widget`). Note that this is different from subclassing `Anchor`. The purpose of `Anchor` is to define behaviors, while the anchor types simply represent a type of data. They are empty classes that are used to define legit connections between anchor types later. Then, subclass `Widget` for as many widgets as you have.
+Here are the general steps for making a widget package.
+1. Create the file structure as mentioned before.
+2. In the `widget.py`, first define data types (also called anchor types) by subclassing `ANCHOR_REGULAR` (from `labpype.widget`). Note that this is different from subclassing `Anchor`. The purpose of `Anchor` is to define behaviors, while anchor types simply represent types of data. They are empty classes that are used to define legit connections between anchor types later. Then, subclass `Widget` for as many widgets as you have.
 3. Create dialogs for your widgets.
 4. In the `__init__.py`, import all the anchor types and widget classes you created in step 2. You do not need to import the dialogs, as they are the value of class attribute `DIALOG` of widgets. Then, define all kinds of legit connections between those anchor types in a list called `ANCHORS`. Last, put all the widgets in a list called `WIDGETS`, along with their colors and icons.
 5. Now you can move this package into `workspace/installed/`, restart LabPype. If no errors occurred, you should see the new widget set in the widget panel. Alternatively, you can zip the package, and in the widget manage dialog, install the package, as demonstrated in [[How to use|how-to-use]] section.
@@ -100,7 +100,7 @@ WIDGETS = [
 ]
 ```
 
-The first element of `WIDGETS` is the group name. After that, each tuple has two or three elements: color in hex format, the widget class, and an optional relative path of the image to be used as the icon.
+The first element of `WIDGETS` is the group name. After that, each tuple has two or three elements: color in hex format, the widget class, and an optional relative path of the image to be used as an icon.
 
 Skip the Advanced section. Try to build some widgets with the help of [[Class Reference|class-reference]].
 
