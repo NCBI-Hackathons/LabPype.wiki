@@ -6,3 +6,7 @@
     * [[A simple demo|how-to-use#a-simple-demo]]
     * [[What's next|how-to-use#whats-next]]
 * [[How to develop|how-to-develop]]
+    * [[Overview|how-to-develop#overview]]
+    * [[Basic|how-to-develop#basic]]
+    * [[Advanced|how-to-develop#advanced]]
+* [[Class Reference|class-reference]]
