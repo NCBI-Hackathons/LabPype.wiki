@@ -1,6 +1,8 @@
 Overview
 ---
 
+Please make sure you have a basic understanding of object-oriented programming and are comfortable with Python.
+
 To understand how to create new widgets, first let’s look at the class hierarchy and relationships of those core classes in `labpype.widget`.
 
 [[images/d1.png]]
@@ -20,6 +22,7 @@ Classes in yellow are the ones that we only subclass when more flexibility is ne
 Basic
 ---
 
+### Package Structure
 First, "a set of widgets" means a python package that is installed in LabPype. From now on, we will call it a widget package. It has the following minimal structure:
 ```
 a_widget_package/
@@ -36,6 +39,7 @@ We can put other scripts or resources in the widget package. Note that, we canno
 pkgPath = os.path.dirname(os.path.realpath(__file__))
 ```
 
+### General Steps
 Here are the general steps for making a widget package. For more details, see [[Class Reference|class-reference]].
 1. Create the file structure as mentions before.
 2. In the `widget.py`, first define data types (also called anchor types) by subclassing `ANCHOR_REGULAR` (from `labpype.widget`). Note that this is different from subclassing `Anchor`. The purpose of `Anchor` is to define behaviors, while the anchor types simply represent a type of data. They are empty classes that are used to define legit connections between anchor types later. Then, subclass `Widget` for as many widgets as you have.
@@ -45,7 +49,60 @@ Here are the general steps for making a widget package. For more details, see [[
 
 I strongly suggest that you take a look at the code in the [[ToyWidgetSet|how-to-use#a-simple-demo]]. Download and install the `ToyWidgetSet`, then check out `workspace/installed/toy/`.
 
-Now skip the next section. Try to build some widgets with the help from [[Class Reference|class-reference]].
+### An example
+
+So far, we haven't talked about what are the purposes of widget and anchor. We will use the following example to demonstrate the concept. Suppose we have a task that goes like this: we want to generate the vocabulary of an input text, then display the vocabulary. To represent the task in LabPype, we need three widgets:
+
+[[images/d2.png]]
+
+* `Input Text` - lets us directly enter text through its dialog and send the text to downstream widgets. This type of input that is directly from the widget itself is called `INTERNAL`. The output is called `OUTGOING`.
+* `Extract Vocabulary` - accepts a text like input, extract all the unique words, and send the word list to its downstream widgets. This type of input that is from upstream widget is called `INCOMING`.
+* `Display Vocabulary` - accepts a word list and displays it.
+
+Basically, a widget represents either some data, a task, or visualization of some output. It can, of course, represent more and can have combined functions. For example, we can merge the `Input Text` and `Extract Vocabulary` widgets to a new one that directly takes input from its dialog and generate vocabulary for downstream widgets. We can even merge all three of them. You might ask, why do we still need a pipeline? All we need is a single function that does all the things.
+
+The idea is that, by splitting problems into atomic data types and tasks, we can achieve maximum reusability and flexibility. To elaborate, consider things we can do with the three example widgets:
+1. We can reuse the text in `Input Text` for other tasks.
+2. We can use the vocabulary from `Extract Vocabulary` for other tasks, instead of just showing it in `Display Vocabulary`. For example, we can connect it to a widget that saves a list of words to a file.
+3. We can use other ways to provide input for `Extract Vocabulary`. For example, the text can be from a widget that loads a `.txt` file.
+
+Connections between widgets are made by linking the anchors (small rectangles or diamonds around the widgets). A white anchor is for input, while a cyan one is for output. Rectangle anchor allows multiple connections, while diamond anchor allows a single connection. The following rules determine if two anchors can connect:
+1. One of them is for input, the other is for output, i.e., they have different directions.
+2. Connecting them won't create a circular reference.
+3. The connection between the data types of them is legit.
+
+Again, subclassing `Anchor` is not necessary except that you want to change some behaviors (e.g., allow circular reference). To define legit connections, subclass `ANCHOR_REGULAR` to create anchor types, then provide a list of legit connections between them.
+
+For `Input Text`, create `ANCHOR_TEXT` for the output. For `Extract Vocabulary`, create `ANCHOR_TEXT_LIKE` for the input and `ANCHOR_VOCABULARY` for the output. For `Display Vocabulary`, just use the same `ANCHOR_VOCABULARY` anchor type:
+```python
+class ANCHOR_TEXT(ANCHOR_REGULAR): pass
+class ANCHOR_TEXT_LIKE(ANCHOR_REGULAR): pass
+class ANCHOR_VOCABULARY(ANCHOR_REGULAR): pass
+```
+
+In the `__init__.py`, add:
+```python
+ANCHORS = [
+    (False, ANCHOR_TEXT, ANCHOR_TEXT_LIKE),
+    (False, ANCHOR_VOCABULARY, ANCHOR_VOCABULARY),
+]
+```
+
+Each tuple in the `ANCHORS` represents a legit connection. The first element is a bool value that tells LabPype if the reverse direction between them is allowed. The second and the third elements are the anchor type for the output and the input, respectively. Therefore, `(False, ANCHOR_TEXT, ANCHOR_TEXT_LIKE)` means a connection from an output anchor of type `ANCHOR_TEXT` to an input anchor of type `ANCHOR_TEXT_LIKE` is allowed, while a connection from an output anchor of type `ANCHOR_TEXT_LIKE` to an input anchor of type `ANCHOR_TEXT` is not allowed.
+
+Then, in the `__init__.py`, tell LabPype what widgets are in this widget package:
+```python
+WIDGETS = [
+    "MyWidgets",
+    ("#00c0ff", InputText),
+    ("#00c0ff", ExtractVocabulary),
+    ("#00c0ff", DisplayVocabulary),
+]
+```
+
+The first element of `WIDGETS` is the group name. After that, each tuple has two or three elements: color in hex format, the widget class, and an optional absolute path to the image to be used as the icon.
+
+Now you understand how LabPype works. Try to build some widgets with the help of [[Class Reference|class-reference]].
 
 Advanced
 ---
