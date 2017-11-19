@@ -43,9 +43,9 @@ Here are the general steps for making a widget package. For more details, see [[
 4. In the `__init__.py`, import all the anchor types and widget classes you created in step 2. You do not need to import the dialogs, as they are the value of class attribute `DIALOG` of widgets. Then, define all kinds of legit connections between those anchor types in a list called `ANCHORS`. Last, put all the widgets in a list called `WIDGETS`, along with their colors and icons.
 5. Now you can move this package into `workspace/installed/`, restart LabPype. If no errors occurred, you should see the new widget set in the widget panel. Alternatively, you can zip the package, and in the widget manage dialog, install the package, as demonstrated in [[How to use|how-to-use]] section.
 
-I strongly suggest that you take a look at the code in the [[ToyWidgetSet|how-to-use#a-simple-demo]]. Download and install the `ToyWidgetSet`, then check out the code in `workspace/installed/toy/`.
+I strongly suggest that you take a look at the code in the [[ToyWidgetSet|how-to-use#a-simple-demo]]. Download and install the `ToyWidgetSet`, then check out `workspace/installed/toy/`.
 
-Now skip the next section. Try to build some widgets with the help of [[Class Reference|class-reference]].
+Now skip the next section. Try to build some widgets with the help from [[Class Reference|class-reference]].
 
 Advanced
 ---
