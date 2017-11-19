@@ -51,7 +51,7 @@ I strongly suggest that you take a look at the code in the [[ToyWidgetSet|how-to
 
 ### An example
 
-So far, we haven't talked about what are the purposes of widget and anchor. We will use the following example to demonstrate the concept. Suppose we have a task that goes like this: we want to generate the vocabulary of an input text, then display the vocabulary. To perform this task in LabPype, we need three widgets:
+So far, we haven't talked about what are the purposes of widget and anchor. We will use the following example to demonstrate the concept. Suppose we have a task that goes like this: we want to generate the vocabulary of an input text, then display the vocabulary. To perform this task in LabPype, we need these three widgets derived from class `Widget`:
 
 [[images/d2.png]]
 
@@ -102,7 +102,7 @@ WIDGETS = [
 
 The first element of `WIDGETS` is the group name. After that, each tuple has two or three elements: color in hex format, the widget class, and an optional relative path of the image to be used as the icon.
 
-Now you understand how LabPype works. Try to build some widgets with the help of [[Class Reference|class-reference]].
+Skip the Advanced section. Try to build some widgets with the help of [[Class Reference|class-reference]].
 
 Advanced
 ---
