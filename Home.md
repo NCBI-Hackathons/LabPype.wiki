@@ -1,6 +1,6 @@
 What is LabPype?
 ---
-LabPype is a software and a framework.
+LabPype is a software and a framework implemented in pure Python language.
 
 As a software, LabPype helps you efficiently create highly interactive workflows. It is based on the idea that a workflow consists of a series of widgets, each representing a type of data or task that can be executed. LabPype lets you reuse the tasks or data in a previous workflow to construct new workflows with minimal repetition. When designing your lab tasks, whether dry or wet, you can benefit from using LabPype with a suitable set of widgets. [Here you can find some examples](https://ncbi-hackathons.github.io/LabPype/). 
 
