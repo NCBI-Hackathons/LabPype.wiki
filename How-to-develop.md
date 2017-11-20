@@ -22,7 +22,7 @@ Classes in yellow are the ones that we only subclass when more flexibility is ne
 Basic
 ---
 
-### Package Structure
+### Package structure
 First, "a set of widgets" means a python package that is installed in LabPype. From now on, we will call it a widget package. It has the following minimal structure:
 ```
 a_widget_package/
@@ -39,7 +39,7 @@ We can put other scripts or resources in the widget package. Note that, we canno
 pkgPath = os.path.dirname(os.path.realpath(__file__))
 ```
 
-### General Steps
+### General steps
 Here are the general steps for making a widget package.
 1. Create the file structure as mentioned before.
 2. In the `widget.py`, first define data types (also called anchor types) by subclassing `ANCHOR_REGULAR` (from `labpype.widget`). Note that this is different from subclassing `Anchor`. The purpose of `Anchor` is to define behaviors, while anchor types simply represent types of data. They are empty classes that are used to define legit connections between anchor types later. Then, subclass `Widget` for as many widgets as you have.
