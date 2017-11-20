@@ -10,15 +10,16 @@
     * [[ANCHOR_NONE|class-reference#anchor_none-class]]
 * `labpype.widget.field`
     * [[BaseField|class-reference#basefield-class]]
-    * [[BooleanField|class-reference#booleanField-class]]
-    * [[LineField|class-reference#lineField-class]]
-    * [[TextField|class-reference#textField-class]]
-    * [[IntegerField|class-reference#integerField-class]]
-    * [[FloatField|class-reference#floatField-class]]
-    * [[ChoiceField|class-reference#choiceField-class]]
+    * [[BooleanField|class-reference#booleanfield-class]]
+    * [[LineField|class-reference#linefield-class]]
+    * [[TextField|class-reference#textfield-class]]
+    * [[IntegerField|class-reference#integerfield-class]]
+    * [[FloatField|class-reference#floatfield-class]]
+    * [[ChoiceField|class-reference#choicefield-class]]
 
 You can directly import them from `labpype.widget`. Alternatively, you can also import them from their own modules. This page covers all the methods and attributes that need to be implemented when subclassing them, as well as some methods that, when being overridden, can lead to different behaviors.
 
+<br>
 
 `Widget` class
 ---
@@ -29,35 +30,60 @@ class FirstWidget(Widget):
 ```
 Note that you should never change the values of class attributes of `Widget`.
 
-#### `Widget.NAME` class attritube
+#### *class attritube* `Widget.NAME`
 Default:  `""`
 
-#### `Widget.DIALOG` class attritube
+#### *class attritube* `Widget.DIALOG`
 Default: `None`
 
-#### `Widget.THREAD` class attritube
-Default: False`
+#### *class attritube* `Widget.THREAD`
+Default: `False`
 
-#### `Widget.INTERNAL` class attritube
+#### *class attritube* `Widget.INTERNAL`
 Default: `None`
 
-#### `Widget.INCOMING` class attritube
+#### *class attritube* `Widget.INCOMING`
 Default: `None`
 
-#### `Widget.OUTGOING` class attritube
+#### *class attritube* `Widget.OUTGOING`
 Default: `None`
 
-#### `Widget.SINGLETON` class attritube
-Default: False`
+#### *class attritube* `Widget.SINGLETON`
+Default: `False`
+
+#### *class method* `Widget.Name()`
+Default behavior: return `Widget.NAME`
+
+#### *class method* `Widget.Save()`
+Default behavior: return JSON formatted str from dumping all the data
+
+#### *class method* `Widget.Load(f)`
+Default behavior: return the parsed JSON document 
+
+#### *class method* `Widget.Init()`
+Default behavior: none
+
+#### *class method* `Widget.Exit()`
+Default behavior: none
+
+#### *class method* `Widget.Reset()`
+Default behavior: none
+
+#### *class method* `Widget.Task()`
+Default behavior: return `False`
 
 
+<br>
 
 `Dialog` class
 ---
 
+<br>
 
 `ANCHOR_REGULAR` class
 ---
+
+<br>
 
 `ANCHOR_SPECIAL` class
 ---
@@ -66,6 +92,7 @@ Default: False`
 
 ### `ANCHOR_NONE` class
 
+<br>
 
 `BaseField` class
 ---
