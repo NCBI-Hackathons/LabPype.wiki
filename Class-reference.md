@@ -254,80 +254,134 @@ Anchor types are used for defining legit connections. A widget has one or more a
 
 Anchor types are empty classes used as keys in some dictionary that contains all the legit connections. The reason that a class is chosen as the key over str, int or any other hashable object is that classes are inheritable, and this feature makes it elegant to define legit links. For example, if connections between `ANCHOR_STRING` and `ANCHOR_SEQUENCE` is defined to be legit, then connections between `ANCHOR_STRING` and `ANCHOR_DNA`, or `ANCHOR_STRING` and `ANCHOR_PROTEIN` are also legit automatically, given that `ANCHOR_DNA` and `ANCHOR_PROTEIN` are subclasses of `ANCHOR_SEQUENCE`.
 
-#### `ANCHOR_REGULAR` class
-The base class for all user-defined anchor types.
-
-#### `ANCHOR_SPECIAL` class
-The base class for special anchor types (e.g., `ANCHOR_ALL` and `ANCHOR_NONE`). The connection between two special anchor types is considered not legit.
-
-#### `ANCHOR_ALL` class
-Anchors whose `aType` are `ANCHOR_ALL` can connect to any anchors whose `aType` are subclasses of `ANCHOR_REGULAR`
-
-#### `ANCHOR_NONE` class
-Anchors whose `aType` are `ANCHOR_NONE` cannot connect to anything.
-
 ### Example
 ```python
+from labpype.widget import ANCHOR_REGULAR
 class ANCHOR_SEQUENCE(ANCHOR_REGULAR): pass
 class ANCHOR_DNA(ANCHOR_SEQUENCE): pass
 class ANCHOR_PROTEIN(ANCHOR_SEQUENCE): pass
 ```
 
+### `ANCHOR_REGULAR` class
+The base class for all user-defined anchor types.
+
+### `ANCHOR_SPECIAL` class
+The base class for special anchor types (e.g., `ANCHOR_ALL` and `ANCHOR_NONE`). The connection between two special anchor types is considered not legit.
+
+### `ANCHOR_ALL` class
+Anchors whose `aType` are `ANCHOR_ALL` can connect to any anchors whose `aType` are subclasses of `ANCHOR_REGULAR`
+
+### `ANCHOR_NONE` class
+Anchors whose `aType` are `ANCHOR_NONE` cannot connect to anything.
+
 
 Data fields
 ---
+Instances of data fields are used as value of class attribute `Widget.INTERNAL`. They represent the type of input data from the widget's dialog. An argument `key` is passed when instantiate a data field. This `key` has the same meaning as the string you would use directly for `Widget.INTERNAL`. They are used as keys for accessing and assigning data to the widget. Although data field is optional, it has two advantages. First, it validates the value from the dialog, and only assigns the value to the widget if the value is valid. Second, with data fields, it is possible for the `Dialog` class to inspect the `Widget` for the types of data, and populate the the dialog with appropiate UI controls. Each data field has one or more associated `dialog.AddXXX` method used to construct the UI control. See below for the association and [[Dialog APIs|class-reference#apis-1]] for the associated method.
 
-#### `BaseField` class
+### Example
+```python
+from labpype.widget.field import *
+from labpype.widget import widget
+
+class DataFieldExample(Widget):
+    NAME = "DataField Example"
+    DIALOG = "V"  # Automatically generate dialog using vertical layout
+    INTERNAL = \
+        BooleanField("BOOLEAN", "BooleanField", "No", "Yes"), \
+        LineField("LINE", "LineField"), \
+        TextField("TEXT", "TextField"), \
+        IntegerField("INTEGER", "IntegerField"), \
+        FloatField("FLOAT", "FloatField"), \
+        ChoiceField("CHOICE1", "ChoiceField", choices=list("ABC"), widget="C"), \
+        ChoiceField("CHOICE2", "ChoiceField", choices=list("ABC"), widget="L"), \
+        ChoiceField("CHOICE3", "ChoiceField", choices=list("ABC"), widget="B"), \
+        FileField("FILE", "FileField")
+```
+The dialog of this widget:
+
+[[images/c_datafield.png]]
+
+### `BaseField` class
 ```python
 BaseField(key, label, **kwargs)
 ```
+* The base class of all data fields. You should not directly use this class.
+* `key` - the key for accessing and assigning associated data to the widget.
+* `label` - the label of this field that displays on the dialog. Use `""` for no label.
+* `**kwargs` - keyword arguments to be passed to the associated `dialog.AddXXX` method.
 
-#### `BooleanField` class
+### `BooleanField` class
 ```python
-BooleanField(key, label,
-    tag1,
-    tag2,
-    **kwargs)
+BooleanField(key, label, tag1, tag2, **kwargs)
 ```
+* Associated with `dialog.AddButtonToggle`.
+* Represent a Boolean value. The value is `True` if the button is toggled, otherwise `False`.
+* No validation.
+* `tag1` - text displayed on the button when it is untoggled.
+* `tag2` - text displayed on the button when it is toggled.
 
-#### `LineField` class
+### `LineField` class
 ```python
-LineField(key, label,
-    maxLength=None,
-    minLength=None,
-    **kwargs)
+LineField(key, label, maxLength=None, minLength=None, **kwargs)
 ```
+* Associated with `dialog.AddLineCtrl`.
+* Represent a single line of text (`str` with no line break).
+* If `maxLength` or `minLength` is not `None`, validate the length accordingly.
+* `maxLength` - maximum acceptable length of the string.
+* `minLength` - minimum acceptable length of the string.
 
-#### `TextField` class
+### `TextField` class
 ```python
-TextField(key, label,
-    maxLine=None,
-    minLine=None,
-    maxLength=None,
-    minLength=None,
-    **kwargs)
+TextField(key, label, maxLine=None, minLine=None,
+          maxLength=None, minLength=None, **kwargs)
 ```
+* Associated with `dialog.AddTextCtrl`.
+* Represent a `str`.
+* If `maxLine` or `minLine` is not `None`, validate the number of lines accordingly.
+* If `maxLength` or `minLength` is not `None`, validate the length accordingly.
+* `maxLine` - maximum acceptable number of lines.
+* `minLine` - minimum acceptable number of lines.
+* `maxLength` - maximum acceptable length of the string.
+* `minLength` - minimum acceptable length of the string.
 
-#### `IntegerField` class
+### `IntegerField` class
 ```python
-IntegerField(key, label,
-    maxValue=None,
-    minValue=None,
-    **kwargs)
+IntegerField(key, label, maxValue=None, minValue=None, **kwargs)
 ```
+* Associated with `dialog.AddLineCtrl`.
+* Represent an `int`.
+* Validate if the text in the line control can be converted to an `int`.
+* Then, if `maxValue` or `minValue` is not None, validate the value accordingly.
+* `maxValue` - maximum acceptable value.
+* `minValue` - minimum acceptable value.
 
-#### `FloatField` class
+### `FloatField` class
 ```python
-FloatField(key, label,
-    maxValue=None,
-    minValue=None,
-    **kwargs)
+FloatField(key, label, maxValue=None, minValue=None, **kwargs)
 ```
+* Associated with `dialog.AddLineCtrl`.
+* Represent a `float`.
+* Validate if the text in the line control can be converted to a `float`.
+* Then, if `maxValue` or `minValue` is not None, validate the value accordingly.
+* `maxValue` - maximum acceptable value.
+* `minValue` - minimum acceptable value.
 
-#### `ChoiceField` class
+### `ChoiceField` class
 ```python
-ChoiceField(key, label,
-    choices=(),
-    widget="C",
-    **kwargs)
+ChoiceField(key, label, choices=(), widget="C", **kwargs)
 ```
+* Associated with `dialog.AddPickerValue` by default.
+* Represent a chosen value from a tuple of `str`s.
+* Validate that a selection has been made.
+* `choices` - a tuple of `str`s to be selected from.
+* `widget` - the UI control associated. `"C"` for `dialog.AddPickerValue`, `"L"` for `dialog.AddListBox`, `"B"` for `dialog.AddButtonBundle`.
+
+### `FileField` class
+```python
+FileField(key, label, **kwargs)
+```
+* Associated with `dialog.AddPickerFile`.
+* Represent a `str` of the path to a file.
+* No validation.
+
