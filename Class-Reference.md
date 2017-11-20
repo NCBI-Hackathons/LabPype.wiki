@@ -30,25 +30,25 @@ class FirstWidget(Widget):
 ```
 Note that you should never change the values of class attributes of `Widget`.
 
-#### *class attritube* `Widget.NAME`
+#### *class attribute* `Widget.NAME`
 Default:  `""`
 
-#### *class attritube* `Widget.DIALOG`
+#### *class attribute* `Widget.DIALOG`
 Default: `None`
 
-#### *class attritube* `Widget.THREAD`
+#### *class attribute* `Widget.THREAD`
 Default: `False`
 
-#### *class attritube* `Widget.INTERNAL`
+#### *class attribute* `Widget.INTERNAL`
 Default: `None`
 
-#### *class attritube* `Widget.INCOMING`
+#### *class attribute* `Widget.INCOMING`
 Default: `None`
 
-#### *class attritube* `Widget.OUTGOING`
+#### *class attribute* `Widget.OUTGOING`
 Default: `None`
 
-#### *class attritube* `Widget.SINGLETON`
+#### *class attribute* `Widget.SINGLETON`
 Default: `False`
 
 #### *class method* `Widget.Name()`
