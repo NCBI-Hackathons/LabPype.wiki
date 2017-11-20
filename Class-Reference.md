@@ -128,7 +128,7 @@ Enable the main canvas. This method is used together with `dialog.DisableCanvas(
 Add standard buttons to the dialog. This is the default behavior of `dialog.Finalize(Sizer)`. Therefore, you normally wouln't need to call this method unless you override `dialog.Finalize(Sizer)`.
 
 
-Anchor Type classes
+Anchor types
 ---
 
 #### `ANCHOR_REGULAR` class
@@ -140,7 +140,7 @@ Anchor Type classes
 #### `ANCHOR_NONE` class
 
 
-Data field classes
+Data fields
 ---
 
 #### `BaseField` class
