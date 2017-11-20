@@ -13,3 +13,7 @@
         * [[An Example|how-to-develop#an-example]]
     * [[Advanced|how-to-develop#advanced]]
 * [[Class Reference|class-reference]]
+    * [[Widget|class-reference#widget-class]]
+    * [[Dialog|class-reference#dialog-class]]
+    * [[Anchor Type|class-reference#anchor_regular-class]]
+    * [[Data field|class-reference#basefield-class]]
