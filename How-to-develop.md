@@ -1,6 +1,5 @@
 Overview
 ---
-
 Please make sure you have a basic understanding of object-oriented programming and are comfortable with Python.
 
 To understand how to create new widgets, first let’s look at the class hierarchy and relationships of those core classes in `labpype.widget`.
@@ -15,14 +14,12 @@ Classes in blue are the ones provided by LabPype:
 * `Anchor` - It is used for building connections between widgets.
 * `Dialog` - The superclass of all dialogs that are associated with widgets. It has many useful functions to make it simple for us to create dialogs.
 
-Classes in green are the ones we would normally subclass. Subclass the `Widget` class, then specify a few class attributes and implement the task, we get a new widget. Among the class attributes, `INCOMING` and `OUTGOING` are the ones that specify the data type for input and output. They are by default instances of `Anchor`, which we do not need to subclass in most cases. However, each anchor should have an attribute that specifies the data type this anchor transmit. This attribute is called anchor type. Another attribute `DIALOG` specifies what dialog class should be used for interacting with this widget. If the widget is simple enough, then a dialog can be generated automatically by introspection. In this case, the base class `Dialog` will be assigned to the widget. To start, see section [[Basic|how-to-develop#basic]].
+Classes in green are the ones we would normally subclass. Subclass the `Widget` class, then specify a few class attributes and implement the task, we get a new widget. Among the class attributes, `INCOMING` and `OUTGOING` are the ones that specify the data type for input and output. They are by default instances of `Anchor`, which we do not need to subclass in most cases. However, each anchor should have an attribute that specifies the data type this anchor transmit. This attribute is called anchor type. Another attribute `DIALOG` specifies what dialog class should be used for interacting with this widget. If the widget is simple enough, then a dialog can be generated automatically by introspection. In this case, the base class `Dialog` will be assigned to the widget.
 
 Classes in yellow are the ones that we only subclass when more flexibility is needed. For example, we can create a new subclass of `BaseWidget` that is an 8-state state machine, so that it can have more complicated behaviors. By subclassing the `Anchor`, we can change how connections are made and used in the workflow. See [[Advanced|how-to-develop-advanced]] for more details.
 
-Basic
+Package structure
 ---
-
-### Package structure
 First, "a set of widgets" means a python package that is installed in LabPype. From now on, we will call it a widget package. It has the following minimal structure:
 ```
 a_widget_package/
@@ -39,7 +36,8 @@ We can put other scripts or resources in the widget package. Note that, we canno
 pkgPath = os.path.dirname(os.path.realpath(__file__))
 ```
 
-### General steps
+General steps
+---
 Here are the general steps for making a widget package.
 1. Create the file structure as mentioned before.
 2. In the `widget.py`, first define data types (also called anchor types) by subclassing `ANCHOR_REGULAR` (from `labpype.widget`). Note that this is different from subclassing `Anchor`. The purpose of `Anchor` is to define behaviors, while anchor types simply represent types of data. They are empty classes that are used to define legit connections between anchor types later. Then, subclass `Widget` for as many widgets as you have.
@@ -49,8 +47,8 @@ Here are the general steps for making a widget package.
 
 I strongly suggest that you take a look at the code in the [[ToyWidgetSet|how-to-use#a-simple-demo]]. Download and install the `ToyWidgetSet`, then check out `workspace/installed/toy/`.
 
-### An example
-
+An example
+---
 So far, we haven't talked about what are the purposes of widget and anchor. We will use the following example to demonstrate the concept. Suppose we have a task that goes like this: we want to generate the vocabulary of an input text, then display the vocabulary. To perform this task in LabPype, we need these three widgets derived from class `Widget`:
 
 [[images/d2.png]]
