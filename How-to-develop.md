@@ -17,7 +17,7 @@ Classes in blue are the ones provided by LabPype:
 
 Classes in green are the ones we would normally subclass. Subclass the `Widget` class, then specify a few class attributes and implement the task, we get a new widget. Among the class attributes, `INCOMING` and `OUTGOING` are the ones that specify the data type for input and output. They are by default instances of `Anchor`, which we do not need to subclass in most cases. However, each anchor should have an attribute that specifies the data type this anchor transmit. This attribute is called anchor type. Another attribute `DIALOG` specifies what dialog class should be used for interacting with this widget. If the widget is simple enough, then a dialog can be generated automatically by introspection. In this case, the base class `Dialog` will be assigned to the widget. To start, see section [[Basic|how-to-develop#basic]].
 
-Classes in yellow are the ones that we only subclass when more flexibility is needed. For example, we can create a new subclass of `BaseWidget` that is an 8-state state machine, so that it can have more complicated behaviors. By subclassing the `Anchor`, we can change how connections are made and used in the workflow. See section [[Advanced|how-to-develop#advanced]] for more details.
+Classes in yellow are the ones that we only subclass when more flexibility is needed. For example, we can create a new subclass of `BaseWidget` that is an 8-state state machine, so that it can have more complicated behaviors. By subclassing the `Anchor`, we can change how connections are made and used in the workflow. See [[Advanced|how-to-develop-advanced]] for more details.
 
 Basic
 ---
@@ -102,11 +102,5 @@ WIDGETS = [
 
 The first element of `WIDGETS` is the group name. After that, each tuple has two or three elements: color in hex format, the widget class, and an optional relative path of the image to be used as an icon.
 
-Skip the Advanced section. Try to build some widgets with the help of [[Class Reference|class-reference]].
-
-Advanced
----
-
-TODO
-
+Try to build some widgets with the help of [[Class reference|class-reference]].
 
