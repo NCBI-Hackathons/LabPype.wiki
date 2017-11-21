@@ -138,113 +138,59 @@ Add standard buttons to the dialog. This is the default behavior of `dialog.Fina
 
 #### *instance method* `dialog.AddSectionHead`
 ```python
-dialog.AddSectionHead(sizer,
-    orientation=wx.HORIZONTAL,
-    label="",
-    shape="B")
+dialog.AddSectionHead(sizer, orientation=wx.HORIZONTAL, label="", shape="B")
 ```
 
 #### *instance method* `dialog.AddButton`
 ```python
-dialog.AddButton(sizer,
-    label="",
-    tag="",
-    width=80,
-    onClick=None,
-    **kwargs)
+dialog.AddButton(sizer, label="", tag="", width=80, onClick=None, **kwargs)
 ```
 
 #### *instance method* `dialog.AddButtonToggle`
 ```python
-dialog.AddButtonToggle(sizer,
-    label="",
-    tags=(),
-    width=80,
-    toggle=False,
-    onClick=None,
-    **kwargs)
+dialog.AddButtonToggle(sizer, label="", tags=(), width=80, toggle=False,
+                       onClick=None, **kwargs)
 ```
 
 #### *instance method* `dialog.AddButtonBundle`
 ```python
-dialog.AddButtonBundle(sizer,
-    label="",
-    tags=(),
-    width=80,
-    rows=1,
-    toggled=0,
-    group="",
-    onClick=None,
-    **kwargs)
+dialog.AddButtonBundle(sizer, label="", tags=(), width=80, rows=1,
+                       toggled=0, group="", onClick=None, **kwargs)
 ```
 
 #### *instance method* `dialog.AddPickerValue`
 ```python
-dialog.AddPickerValue(sizer,
-    label="",
-    choices=(),
-    selected=-1,
-    width=80,
-    **kwargs)
+dialog.AddPickerValue(sizer, label="", choices=(), selected=-1, width=80,
+                      **kwargs)
 ```
 
 #### *instance method* `dialog.AddStaticText`
 ```python
-dialog.AddStaticText(sizer,
-    label="",
-    value="",
-    width=-1)
+dialog.AddStaticText(sizer, label="", value="", width=-1)
 ```
 
 #### *instance method* `dialog.AddLineCtrl`
 ```python
-dialog.AddLineCtrl(sizer,
-    label="",
-    value="",
-    width=-1,
-    style=0,
-    onInput=None,
-    hint="",
-    font=None)
+dialog.AddLineCtrl(sizer, label="", value="", width=-1, style=0,
+                   onInput=None, hint="", font=None)
 ```
 
 #### *instance method* `dialog.AddTextCtrl`
 ```python
-dialog.AddTextCtrl(sizer,
-    label="",
-    value="",
-    width=-1,
-    height=-1,
-    style=0,
-    inline=True,
-    onInput=None,
-    hint="",
-    font=None)
+dialog.AddTextCtrl(sizer, label="", value="", width=-1, height=-1, style=0,
+                   inline=True, onInput=None, hint="", font=None)
 ```
 
 #### *instance method* `dialog.AddListBox`
 ```python
-dialog.AddListBox(sizer,
-    label="",
-    choices=(),
-    selected=-1,
-    width=-1,
-    height=-1,
-    onClick=None,
-    onDClick=None,
-    inline=True)
+dialog.AddListBox(sizer, label="", choices=(), selected=-1, width=-1,
+                  height=-1, onClick=None, onDClick=None, inline=True)
 ```
 
 #### *instance method* `dialog.AddFilePicker`
 ```python
-dialog.AddFilePicker(sizer, 
-    label="",
-    value="",
-    width=-1,
-    mode="S",
-    wildcard="All files (*.*)|*.*",
-    style=0,
-    onSelect=Ab.DoNothing)
+dialog.AddFilePicker(sizer, label="", value="", width=-1, mode="S",
+                     wildcard="All files (*.*)|*.*", style=0, onSelect=None)
 ```
 
 
