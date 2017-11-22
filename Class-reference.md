@@ -86,6 +86,7 @@ Default behavior: return `False`
 
 #### *instance method* `widget.IsInternalAvailable()`
 
+<br>
 
 `Dialog` class
 ---
@@ -124,75 +125,173 @@ Default behavior: none
 #### *instance method* `dialog.SetData()`
 Default behavior: none
 
-### Example
-
 ### APIs
+`Dialog` has many methods for adding UI elements programmatically. They all have the kind of name `dialog.AddXXX`. To use them in your `dialog.Initialize` and `dialog.Finalize` methods, you only need a very basic understanding of how sizing and positioning of controls work in wxPython. Understanding the event system is not necessary. However, if you do, you can make highly interactive dialogs. Further, if you know how to make customized UI controls, you can make the dialog more powerful.
+
+All `dialog.AddXXX` methods return the controls added. To be able to get or set the value of the controls, you would need to call the corresponding methods. For example, to get the value of a text control:
+```python
+...
+def Initialize(Sizer):
+    self.Text = self.AddTextCtrl(Sizer, label="TextCtrl")
+
+def GetData():
+    self.Widget["TEXT"] = self.Text.GetValue()
+...
+```
+
+`dialog.AddXXX` methods have the following common arguments:
+* `sizer=wx.Sizer` - The sizer in which controls are added. See [Sizers Overview](https://wxpython.org/Phoenix/docs/html/sizers_overview.html) for more details. Note that you do not need to add controls to the sizers manually, as `dialog.AddXXX` methods take care of it.
+* `label=str` - The label for the control to be created. `label`s have the width `Dialog.LABEL_WIDTH`.
+* `value=str` - String value of the control.
+* `width=int` - Width of the control. Use `-1` for the control to take all the horizontal space.
+* `height=int` - Height of the control. Use `-1` for the control to take all the vertical space.
+* `style=long` - A wx style argument to be passed to the control. For example, use `style=wx.TE_CENTER` for `wx.TextCtrl` added using `dialog.AddTextCtrl` to tell the text control to center the text.
+* `inline=bool` - Whether label and control should be in the same row. If `False`, label will appear on top of the control.
+* `tag=str` - A `str` displayed on the control.
+* `tags=tuple` - A `tuple` of `str`s from which one is chosen to be displayed on the control according the the control's state.
+* `choices=tuple` - A `tuple` of `str`s from which selection is made.
+* `onXXX` - The function called when the control is "XXX"ed. For example, `onClick` is called when the control is clicked. All of the following forms of value are valid:
+    * `onXXX=funcName`
+    * `onXXX=(funcName, funcArgs...)`
+    * `onXXX=((funcName1, funcArgs1...), funcName2, (funcName3, funcArgs3...), ...)`
+* `**kwargs` - Keyword arguments to be passed to the control.
+
 #### *instance method* `dialog.DisableCanvas()`
 Disable the main canvas. This method is used together with `dialog.EnableCanvas()`
+
 #### *instance method* `dialog.EnableCanvas()`
 Enable the main canvas. This method is used together with `dialog.DisableCanvas()`
+
 #### *instance method* `dialog.AddStdButton(sizer)`
-Add standard buttons to the dialog. This is the default behavior of `dialog.Finalize(Sizer)`. Therefore, you normally wouln't need to call this method unless you override `dialog.Finalize(Sizer)`.
+Add standard buttons to the dialog. This is the default behavior of `dialog.Finalize(Sizer)`. Therefore, you normally wouldn't need to call this method unless you override `dialog.Finalize(Sizer)`.
 
 #### *instance method* `dialog.AddSeparator(sizer)`
+Add a separator.
 
 #### *instance method* `dialog.AddSectionHead`
 ```python
-dialog.AddSectionHead(sizer, orientation=wx.HORIZONTAL, label="", shape="B")
+dialog.AddSectionHead(sizer, tag="")
 ```
+Add a separator with text.
 
 #### *instance method* `dialog.AddButton`
 ```python
 dialog.AddButton(sizer, label="", tag="", width=80, onClick=None, **kwargs)
 ```
+Add a button.
 
 #### *instance method* `dialog.AddButtonToggle`
 ```python
 dialog.AddButtonToggle(sizer, label="", tags=(), width=80, toggle=False,
                        onClick=None, **kwargs)
 ```
+Add a two-state button. `toggle=bool` specifies whether this button is toggled.
 
 #### *instance method* `dialog.AddButtonBundle`
 ```python
 dialog.AddButtonBundle(sizer, label="", tags=(), width=80, rows=1,
                        toggled=0, group="", onClick=None, **kwargs)
 ```
+Add a set of buttons that at any time, only one of them is toggled. `toggled=int` is the index of the button toggled. `group=str` is the name for this groups of button. Make sure it's unique in the dialog. `rows=int` the number of rows of buttons.
 
 #### *instance method* `dialog.AddPickerValue`
 ```python
 dialog.AddPickerValue(sizer, label="", choices=(), selected=-1, width=80,
                       **kwargs)
 ```
+Add a combo box from which a selection is made. `selected=int` is the index of the item selected. `-1` indicates no selection.
 
 #### *instance method* `dialog.AddStaticText`
 ```python
 dialog.AddStaticText(sizer, label="", value="", width=-1)
 ```
+Add a static text for display purpose only.
 
 #### *instance method* `dialog.AddLineCtrl`
 ```python
 dialog.AddLineCtrl(sizer, label="", value="", width=-1, style=0,
                    onInput=None, hint="", font=None)
 ```
+Add a text control that does not allow multiple lines. `hint=str` is the text displayed when the control has no value. `font=str` is a `DynaUI` styled argument for the font.
 
 #### *instance method* `dialog.AddTextCtrl`
 ```python
 dialog.AddTextCtrl(sizer, label="", value="", width=-1, height=-1, style=0,
                    inline=True, onInput=None, hint="", font=None)
 ```
+Add a text control that allows multiple lines. `hint=str` is the text displayed when the control has no value. `font=str` is a `DynaUI` styled argument for the font.
 
 #### *instance method* `dialog.AddListBox`
 ```python
 dialog.AddListBox(sizer, label="", choices=(), selected=-1, width=-1,
                   height=-1, onClick=None, onDClick=None, inline=True)
 ```
+Add a list box for making a selection. `selected=int` is the index of the item selected. `-1` indicates no selection.
 
 #### *instance method* `dialog.AddFilePicker`
 ```python
 dialog.AddFilePicker(sizer, label="", value="", width=-1, mode="S",
                      wildcard="All files (*.*)|*.*", style=0, onSelect=None)
 ```
+Add a file picker. Use `mode="S"` for saving a file, or `mode="L"` for loading a file. 
 
+### Example
+The following code gives a fully functional dialog that can set the widget data.
+```python
+class MyWidget(Widget):
+    NAME = "Dialog Example"
+    DIALOG = Di.MyDialog
+    INTERNAL = "BT", "BB", "LC", "TC", "LB", "PV", "PF"
+
+class MyDialog(Dialog):
+    def Initialize(self, Sizer):
+        self.AddSectionHead(Sizer, tag="SectionHead", shape="C")
+        self["BN"] = self.AddButton(Sizer, label="Button", tag="Click me")
+        self["BT"] = self.AddButtonToggle(Sizer, label="ButtonToggle",
+                                          tags=("No", "Yes"))
+        self["BB"] = self.AddButtonBundle(Sizer, label="ButtonBundle",
+                                          tags=list("012345"), rows=2)
+        self.AddStaticText(Sizer, label="StaticText",
+                           value="Dialog Example")
+        self["LC"] = self.AddLineCtrl(Sizer, label="LineCtrl")
+        self["TC"] = self.AddTextCtrl(Sizer, label="TextCtrl")
+        self["LB"] = self.AddListBox(Sizer, label="ListBox",
+                                     choices=list("012345"), selected=3)
+        self["PV"] = self.AddPickerValue(Sizer, label="PickerValue",
+                                         choices=list("012345"), selected=2)
+        self.AddSeparator(Sizer)
+        self["PF"] = self.AddPickerFile(Sizer, label="PickerFile")
+
+    def SetData(self):
+        self.Widget["BT"] = self["BT"].IsToggled()
+        self.Widget["BB"] = self["BB"].GetToggled()
+        self.Widget["LC"] = self["LC"].GetValue()
+        self.Widget["TC"] = self["TC"].GetValue()
+        self.Widget["LB"] = self["LB"].GetStringSelection()
+        self.Widget["PV"] = self["PV"].GetSelection()
+        self.Widget["PF"] = self["PF"].GetValue()
+
+    def GetData(self):
+        if self.Widget["BT"] is not None:
+            self["BT"].SetToggle(self.Widget["BT"])
+        if self.Widget["BB"] is not None:
+            self["BB"].SetToggled(self.Widget["BB"])
+        if self.Widget["LC"] is not None:
+            self["LC"].SetValue(self.Widget["LC"])
+        if self.Widget["TC"] is not None:
+            self["TC"].SetValue(self.Widget["TC"])
+        if self.Widget["LB"] is not None:
+            self["LB"].SetStringSelection(self.Widget["LB"])
+        if self.Widget["PV"] is not None:
+            self["PV"].SetSelection(self.Widget["PV"])
+        if self.Widget["PF"] is not None:
+            self["PF"].SetValue(self.Widget["PF"])
+```
+The dialog looks like this:
+
+[[images/c_dialog.png]]
+
+<br>
 
 Anchor types
 ---
@@ -220,6 +319,7 @@ Anchors whose `aType` are `ANCHOR_ALL` can connect to any anchors whose `aType` 
 ### `ANCHOR_NONE` class
 Anchors whose `aType` are `ANCHOR_NONE` cannot connect to anything.
 
+<br>
 
 Data fields
 ---
