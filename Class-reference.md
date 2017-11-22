@@ -240,7 +240,7 @@ The following code gives a fully functional dialog that can set the widget data.
 ```python
 class MyWidget(Widget):
     NAME = "Dialog Example"
-    DIALOG = Di.MyDialog
+    DIALOG = MyDialog
     INTERNAL = "BT", "BB", "LC", "TC", "LB", "PV", "PF"
 
 class MyDialog(Dialog):
