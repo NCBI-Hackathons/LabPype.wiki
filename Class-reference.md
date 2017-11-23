@@ -78,18 +78,19 @@ Default behavior: return JSON formatted str from dumping all the data. You shoul
 Default behavior: return the parsed JSON document. You should override this method according the `widget.Save()` method. This method is the reverse operation of `widget.Save()`. `f` is a file object opened in binary mode.
 
 #### *instance method* `widget.Init()`
-Default behavior: none.
+Default behavior: none. This method is called when the widget is added to the canvas. It's useful for initializing some internal data.
 
 #### *instance method* `widget.Exit()`
-Default behavior: none.
+Default behavior: none. This method is called when the widget is removed from the canvas. It's useful for cleanup the data of the widget.
 
 #### *instance method* `widget.Reset()`
-Default behavior: none.
+Default behavior: none. This method is called when the widget leaves `"Done"` or `"Fail"` state. It's useful for resetting some data between reruns.
 
 #### *instance method* `widget.Task()`
-Default behavior: return `False`
+Default behavior: return `False`. The task that this widget does. The task can be anything. It can be run in the main thread as long as it's fast, otherwise it would block the UI. It can run in a thread or a subprocess. It can call and monitor an external tool. You will need to make sure that the task does not change the incoming and internal data, and the outgoing data isn't something like a generator that will be consumed when used.
 
 ### Example
+See the code in [[A simple demo|how-to-use#a-simple-demo]]. It demonstrates how to run a task in a separate thread and run a task in a subprocess. It also shows how to display the progress of the widget on the canvas, as well as how to terminate the thread/subprocess at any time.
 
 ### APIs
 #### *instance method* `widget.IsState(state)`
