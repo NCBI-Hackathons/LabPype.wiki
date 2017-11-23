@@ -94,12 +94,16 @@ See the code in [[A simple demo|how-to-use#a-simple-demo]]. It demonstrates how 
 
 ### APIs
 #### *instance method* `widget.IsState(state)`
+Returns `True` if `state` is the widget's current state. `state` is one of the five states: `Idle`, `Wait`, `Work`, `Done`, `Fail`. You should never call this method in `widget.Task()`, as it would create a deadlock if `Widget.THREAD=True`.
 
 #### *instance method* `widget.IsOutgoingAvailable()`
+This method returns `True` only if the outgoing anchor is connected.
 
 #### *instance method* `widget.IsIncomingAvailable()`
+This method returns `True` only if the incoming anchor(s) is connected and is in `Done` state.
 
 #### *instance method* `widget.IsInternalAvailable()`
+This method returns `True` only if all the internal data are not `none`.
 
 <br>
 
