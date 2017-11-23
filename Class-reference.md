@@ -34,43 +34,57 @@ class FirstWidget(Widget):
 Note that you should never change the values of class attributes of `Widget`.
 
 #### *class attribute* `Widget.NAME`
-Default:  `""`
+Default:  `""`. The default name for the widget displayed on the canvas.
 
 #### *class attribute* `Widget.DIALOG`
-Default: `None`
+Default: `None`. The associated dialog class. The following types of value are accepted:
+* `None` no associated dialog
+* `DialogClass` a dialog class
+* `"V"` or `"H"` for automatic dialog class generation using the specified orientation
+* `{"ORIENTATION":"V", SIZE:(200,100)}` a dictionary of class attributes for dialog class generated automatically
 
 #### *class attribute* `Widget.THREAD`
-Default: `False`
+Default: `False`. Whether the task should run in a separate thread so that the main canvas is not blocked. The thread should regularly check if it has been stopped using `Thread.CheckPoint()`. See the toy example for a detailed usage.
 
 #### *class attribute* `Widget.INTERNAL`
-Default: `None`
+Default: `None`. A list of `str`s or data fields used as keys for accessing and assign the data of the widget itself. A data field provides more flexibility and convenience than a `str`. See [[Data fields|class-reference#data-fields]]. Some examples:
+```python
+    INTERNAL = "AGE", "NAME", "SEX"
+    INTERNAL = "YEAR"
+    INTERNAL = "AGE", LineField(key="NAME", label="Name")
+```
 
 #### *class attribute* `Widget.INCOMING`
-Default: `None`
+Default: `None`. Create anchors for connections to upstream widgets. It has the following form of value: `(AnchorType, IsMultiple, Position, Name, AnchorClass), (more anchors...)`. The parenthesis can be omitted if there is only one incoming anchor.
+* `AnchorType` - anchor type for the anchor. See [[Anchor types|class-reference#anchor-types]].
+* `IsMultiple` - does this anchor allow multiple connections?
+* `Position` - a `str` of positions. For example. `"LT"` indicates this anchor can be positioned to the left or to the top of the widget.
+* `Name` - name for the anchor to be displayed in the status bar when being hovered.
+* `AnchorClass` - by default it uses the base anchor class `Anchor` to create an anchor. You can create advanced anchor classes derived from `Anchor` and use them here.
 
 #### *class attribute* `Widget.OUTGOING`
-Default: `None`
+Default: `None`. Create anchor for connections to downstream widgets. It accepts `AnchorType, Name, AnchorClass`. The key for outgoing data is always `"OUT"`. Therefore, you should never use `"OUT"` as the key for incoming or internal data. The position for outgoing anchor is always `"RBT"`.
 
 #### *class attribute* `Widget.SINGLETON`
-Default: `False`
+Default: `False`. Whether this widget is limited to one instance on the canvas.
 
 #### *instance method* `widget.Name()`
-Default behavior: return `Widget.NAME`
+Default behavior: return `Widget.NAME`. The function is called when the state of the widget is changed. You can use the `Widget.IsState` method to determine the current state and return the text you want to display on the canvas accordingly.
 
 #### *instance method* `widget.Save()`
-Default behavior: return JSON formatted str from dumping all the data
+Default behavior: return JSON formatted str from dumping all the data. You should override this function if the internal and outgoing data of the widget can not be dumped by JSON. The purpose of is function is to serialize those data so that it can be loaded later.
 
 #### *instance method* `widget.Load(f)`
-Default behavior: return the parsed JSON document 
+Default behavior: return the parsed JSON document. You should override this method according the `widget.Save()` method. This method is the reverse operation of `widget.Save()`. `f` is a file object opened in binary mode.
 
 #### *instance method* `widget.Init()`
-Default behavior: none
+Default behavior: none.
 
 #### *instance method* `widget.Exit()`
-Default behavior: none
+Default behavior: none.
 
 #### *instance method* `widget.Reset()`
-Default behavior: none
+Default behavior: none.
 
 #### *instance method* `widget.Task()`
 Default behavior: return `False`
