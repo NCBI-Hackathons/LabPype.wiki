@@ -1,6 +1,6 @@
 `labpype.widget` has the following classes for making new widgets. You can directly import them from `labpype.widget`. Alternatively, you can also import them from their own modules.
 
-The documentation of some of the classes has three parts: "Inheritance Guide", "Example", and "APIs". "Inheritance Guide" lists all the class attributes and instance methods need to be implemented when creating a subclass. "Example" shows a simple case. "APIs" lists all the useful methods that you may need when implementing the methods for the subclasses.
+The documentation has several parts: "Inheritance guide", "APIs", and "Example". "Inheritance guide" lists all the class attributes and instance methods need to be implemented when you subclass `Widget` or `Dialog`. "APIs" lists all the useful methods you may need when implementing the child classes of `Widget` and `Dialog`. See "Example" for how to subclass and some usages of the APIs.
 
 * `labpype.widget.widget`
     * [[Widget|class-reference#widget-class]]
@@ -23,9 +23,9 @@ The documentation of some of the classes has three parts: "Inheritance Guide", "
 
 `Widget` class
 ---
-`Widget` is the common base class of all the widgets. You will need to specify some class attributes and implement some methods for the child classes to create new widgets.
+`Widget` is the common base class of all the widgets. In order to create new widget class, you need to specify some class attributes and implement some methods when inherit from the `Widget` class.
 
-### Inheritance Guide
+### Inheritance guide
 For convenience, we will use the name `Widget` as the class name for all the following class attributes and `widget` as the corresponding object name for the methods, while they actually mean the child class that you inherit from `Widget` and the object from that child class. For example, we can create a widget class called `FirstWidget` whose class attribute `FirstWidget.NAME` is `"Awesome Widget"`. Here, `FirstWidget` is the class you inherit from `Widget` and whose class attributes are assigned.
 ```python
 class FirstWidget(Widget):
@@ -38,44 +38,52 @@ Default:  `""`. The default name for the widget displayed on the canvas.
 
 #### *class attribute* `Widget.DIALOG`
 Default: `None`. The associated dialog class. The following types of value are accepted:
-* `None` no associated dialog
-* `DialogClass` a dialog class
-* `"V"` or `"H"` for automatic dialog class generation using the specified orientation
-* `{"ORIENTATION":"V", SIZE:(200,100)}` a dictionary of class attributes for dialog class generated automatically
+* `None` - no associated dialog
+* `DialogClass` - a dialog class
+* `"V"` or `"H"` - for automatic dialog class generation using the specified orientation
+* `{"ORIENTATION":"V", SIZE:(200,100)}` - a dictionary of class attributes for the dialog class generated automatically
 
 #### *class attribute* `Widget.THREAD`
-Default: `False`. Whether the task should run in a separate thread so that the main canvas is not blocked. The thread should regularly check if it has been stopped using `Thread.CheckPoint()`. See the toy example for a detailed usage.
+Default: `False`. Whether the task should run in a separate thread so that the main canvas is not blocked. The thread should regularly check if it has been stopped using `Thread.Checkpoint()`. See the code of the [[toy example|how-to-use#a-simple-demo]] for a detailed usage.
 
 #### *class attribute* `Widget.INTERNAL`
-Default: `None`. A list of `str`s or data fields used as keys for accessing and assign the data of the widget itself. A data field provides more flexibility and convenience than a `str`. See [[Data fields|class-reference#data-fields]]. Some examples:
+Default: `None`. A list values used as keys for accessing and assigning the data of the widget itself. A `str` can be used directly as the key. If a data field is used, the `key` passed to it is used as the key for the data. A data field provides more flexibility and convenience than a `str`. See [[Data fields|class-reference#data-fields]]. Some examples:
 ```python
-    INTERNAL = "AGE", "NAME", "SEX"
-    INTERNAL = "YEAR"
-    INTERNAL = "AGE", LineField(key="NAME", label="Name")
+    INTERNAL = "DIAMETER"
+    INTERNAL = "WIDTH", "HEIGHT"
+    INTERNAL = "WIDTH", FloatField(key="HEIGHT", label="Height")
 ```
 
 #### *class attribute* `Widget.INCOMING`
-Default: `None`. Create anchors for connections to upstream widgets. It has the following form of value: `(AnchorType, IsMultiple, Position, Name, AnchorClass), (more anchors...)`. The parenthesis can be omitted if there is only one incoming anchor.
-* `AnchorType` - anchor type for the anchor. See [[Anchor types|class-reference#anchor-types]].
-* `IsMultiple` - does this anchor allow multiple connections?
-* `Position` - a `str` of positions. For example. `"LT"` indicates this anchor can be positioned to the left or to the top of the widget.
-* `Name` - name for the anchor to be displayed in the status bar when being hovered.
-* `AnchorClass` - by default it uses the base anchor class `Anchor` to create an anchor. You can create advanced anchor classes derived from `Anchor` and use them here.
+Default: `None`. Create anchors for connections to upstream widgets. It has the following form of value: `(aType, key, multiple, pos, name="", anchor=None), (more anchors...)`. The parenthesis can be omitted if there is only one incoming anchor.
+* `aType` - anchor type for the anchor. See [[Anchor types|class-reference#anchor-types]].
+* `key` - key for accessing the data passed by the upstream widgets connected to this anchor.
+* `multiple` - does this anchor allow multiple connections?
+* `pos` - a `str` of positions. For example. `"LT"` indicates this anchor can be positioned to the left or to the top of the widget.
+* `name` - name for the anchor to be displayed in the status bar when being hovered.
+* `anchor` - by default (`anchor=None`) it uses the base anchor class `Anchor` to create an anchor. You can create advanced anchor classes derived from `Anchor` and use them here.
+
+Some examples:
+```python
+    INCOMING = ANCHOR_DNA, "DNA", True, "L", "DNA"
+    INCOMING = (ANCHOR_DNA, "DNA", True, "L", "DNA"), \
+               (ANCHOR_ENZYME, "ENZYME", False, "TB", "Enzyme")
+```
 
 #### *class attribute* `Widget.OUTGOING`
-Default: `None`. Create anchor for connections to downstream widgets. It accepts `AnchorType, Name, AnchorClass`. The key for outgoing data is always `"OUT"`. Therefore, you should never use `"OUT"` as the key for incoming or internal data. The position for outgoing anchor is always `"RBT"`.
+Default: `None`. Create anchor for connections to downstream widgets. It accepts `aType, name="", anchor=None`. The key for outgoing data is always `"OUT"`. Therefore, you should never use `"OUT"` as the key for incoming or internal data. The position for outgoing anchor is always `"RBT"`. Outgoing anchor always support multiple connections.
 
 #### *class attribute* `Widget.SINGLETON`
-Default: `False`. Whether this widget is limited to one instance on the canvas.
+Default: `False`. Whether this widget class is limited to one instance on the canvas.
 
 #### *instance method* `widget.Name()`
-Default behavior: return `Widget.NAME`. The function is called when the state of the widget is changed. You can use the `Widget.IsState` method to determine the current state and return the text you want to display on the canvas accordingly.
+Default behavior: return `Widget.NAME`. The function is called when the state of the widget is changed. You can use the `Widget.IsState(state)` method to determine the current state and return the text you want to display on the canvas accordingly.
 
-#### *instance method* `widget.Save()`
-Default behavior: return JSON formatted str from dumping all the data. You should override this function if the internal and outgoing data of the widget can not be dumped by JSON. The purpose of is function is to serialize those data so that it can be loaded later.
+#### *instance method* `widget.Save(data)`
+Default behavior: return JSON formatted str from dumping `data`. `data` is a `dict` containing all the internal and outgoing data. You should override this function if the internal and outgoing data of the widget cannot be dumped by JSON. The purpose of this function is to serialize those data so that it can be loaded later.
 
 #### *instance method* `widget.Load(f)`
-Default behavior: return the parsed JSON document. You should override this method according the `widget.Save()` method. This method is the reverse operation of `widget.Save()`. `f` is a file object opened in binary mode.
+Default behavior: return the parsed JSON document. You should override this method according the `widget.Save(data)` method. This method is the reverse operation of `widget.Save(data)`. `f` is a file object opened in binary mode.
 
 #### *instance method* `widget.Init()`
 Default behavior: none. This method is called when the widget is added to the canvas. It's useful for initializing some internal data.
@@ -87,10 +95,10 @@ Default behavior: none. This method is called when the widget is removed from th
 Default behavior: none. This method is called when the widget leaves `"Done"` or `"Fail"` state. It's useful for resetting some data between reruns.
 
 #### *instance method* `widget.Task()`
-Default behavior: return `False`. The task that this widget does. The task can be anything. It can be run in the main thread as long as it's fast, otherwise it would block the UI. It can run in a thread or a subprocess. It can call and monitor an external tool. You will need to make sure that the task does not change the incoming and internal data, and the outgoing data isn't something like a generator that will be consumed when used.
+Default behavior: return `None`. The task that this widget does. The task can be anything. It can run in the main thread as long as it's fast, otherwise it would block the UI. It can run in a thread or a subprocess. It can call and monitor an external tool. You will need to make sure that the task does not change the incoming and internal data, and the outgoing data isn't something like a generator that will be consumed when used. This method should return anything other than `None` to indicate the task is successful, and whatever returned will be assigned to the outgoing data of the widget.
 
 ### Example
-See the code in [[A simple demo|how-to-use#a-simple-demo]]. It demonstrates how to run a task in a separate thread and run a task in a subprocess. It also shows how to display the progress of the widget on the canvas, as well as how to terminate the thread/subprocess at any time.
+See the code in [[A simple demo|how-to-use#a-simple-demo]]. It demonstrates how to run a task in a separate thread or a subprocess. It also shows how to display the progress of the widget on the canvas, as well as how to terminate the thread/subprocess at any time.
 
 ### APIs
 #### *instance method* `widget.IsState(state)`
@@ -111,7 +119,7 @@ This method returns `True` only if all the internal data are not `none`.
 ---
 `Dialog` is the common base class of all the dialogs. You will need to specify some class attributes and implement some methods for the child classes to create new dialogs.
 
-### Inheritance Guide
+### Inheritance guide
 For convenience, we will use the name `Dialog` as the class name for all the following class attributes and `dialog` as the corresponding object name for the methods, while they actually mean the child class that you inherit from `Dialog` and the object from that child class.
 
 #### *class attribute* `Dialog.AUTO`
@@ -145,9 +153,9 @@ Default behavior: none. Tell the dialog how to get data from the widget and set 
 Default behavior: none. Tell the dialog how to get the value of the controls in the dialog and set the widget's data. If `Dialog.AUTO=True`, then you do not need to explicitly set data for the internal data specified by data fields.
 
 ### APIs
-`Dialog` has many methods for adding UI elements programmatically. They all have the kind of name `dialog.AddXXX`. To use them in your `dialog.Initialize` and `dialog.Finalize` methods, you only need a very basic understanding of how sizing and positioning of controls work in wxPython. Understanding the event system is not necessary. However, if you do, you can make highly interactive dialogs. Further, if you know how to make customized UI controls, you can make the dialog more powerful.
+`Dialog` has many methods for adding UI elements programmatically. They all have the kind of name `dialog.AddXXX`. To use them in your `dialog.Initialize(Sizer)` and `dialog.Finalize(Sizer)` methods, you only need a very basic understanding of how sizing and positioning of controls work in wxPython. Understanding the event system is not necessary. However, if you do, you can make highly interactive dialogs. Further, if you know how to make customized UI controls, you can make the dialog more powerful.
 
-All `dialog.AddXXX` methods return the controls added. To be able to get or set the value of the controls, you would need to call the corresponding methods (see [[Example|class-reference#example-1]])
+All `dialog.AddXXX` methods return the controls added. To get or set the value of the controls, call the corresponding methods (see [[Example|class-reference#example-1]])
 
 `dialog.AddXXX` methods have the following common arguments:
 * `sizer=wx.Sizer` - The sizer in which controls are added. See [Sizers Overview](https://wxpython.org/Phoenix/docs/html/sizers_overview.html) for more details. Note that you do not need to add controls to the sizers manually, as `dialog.AddXXX` methods take care of it.
@@ -158,7 +166,7 @@ All `dialog.AddXXX` methods return the controls added. To be able to get or set 
 * `style=long` - A wx style argument to be passed to the control. For example, use `style=wx.TE_CENTER` for `wx.TextCtrl` added using `dialog.AddTextCtrl` to tell the text control to center the text.
 * `inline=bool` - Whether label and control should be in the same row. If `False`, label will appear on top of the control.
 * `tag=str` - A `str` displayed on the control.
-* `tags=tuple` - A `tuple` of `str`s from which one is chosen to be displayed on the control according the the control's state.
+* `tags=tuple` - A `tuple` of `str`s from which one is chosen to display on the control according the the control's state.
 * `choices=tuple` - A `tuple` of `str`s from which selection is made.
 * `onXXX` - The function called when the control is "XXX"ed. For example, `onClick` is called when the control is clicked. All of the following forms of value are valid:
     * `onXXX=funcName`
@@ -202,7 +210,7 @@ Add a two-state button. `toggle=bool` specifies whether this button is toggled.
 dialog.AddButtonBundle(sizer, label="", tags=(), width=80, rows=1,
                        toggled=0, group="", onClick=None, **kwargs)
 ```
-Add a set of buttons that at any time, only one of them is toggled. `toggled=int` is the index of the button toggled. `group=str` is the name for this groups of button. Make sure it's unique in the dialog. `rows=int` the number of rows of buttons.
+Add a set of buttons that at any time, only one of them is toggled. `toggled=int` is the index of the button toggled. `group=str` is the name for this group of buttons. Make sure it's unique in the dialog. `rows=int` is the number of rows of buttons.
 
 #### *instance method* `dialog.AddPickerValue`
 ```python
