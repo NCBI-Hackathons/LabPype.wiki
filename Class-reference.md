@@ -96,48 +96,39 @@ Default behavior: return `False`
 For convenience, we will use the name `Dialog` as the class name for all the following class attributes and `dialog` as the corresponding object name for the methods, while they actually mean the child class that you inherit from `Dialog` and the object from that child class.
 
 #### *class attribute* `Dialog.AUTO`
-Default: `True`
+Default: `True`. Whether the dialog should automatically populate controls based on the data fields in `Widget.INTERNAL`.
 
 #### *class attribute* `Dialog.SIZE`
-Default: `None`
+Default: `None`. Specify the size of the dialog. Use a tuple of width and height or a `wx.Size` object. Use `None` to automatically determine the best smallest size for the dialog.
 
 #### *class attribute* `Dialog.ORIENTATION`
-Default: `wx.VERTICAL`
+Default: `wx.VERTICAL`. The orientation of the main sizer of the dialog. Use `wx.HORIZONTAL` for simple one line dialogs.
 
 #### *class attribute* `Dialog.MARGIN`
-Default: `2`
+Default: `2`. The margin between controls in the dialog.
 
 #### *class attribute* `Dialog.LABEL_WIDTH`
-Default: `80`
+Default: `80`. The width of the label for the controls.
 
 #### *class attribute* `Dialog.LINE_HEIGHT`
-Default: `20`
+Default: `20`. The height of one line.
 
 #### *instance method* `dialog.Initialize(Sizer)`
-Default behavior: none
+Default behavior: none. When dialogs are created, the following functions are called in order: `dialog.Initialize(Sizer)`, automatic addition of controls for the data fields, and `dialog.Finalize(Sizer)`. Therefore, put anything here you want to be done before automatic addition of controls.
 
 #### *instance method* `dialog.Finalize(Sizer)`
-Default behavior: add standard buttons. See `Dialog.AddStdButton(sizer)`
+Default behavior: add standard buttons. See `Dialog.AddStdButton(sizer)`. Put anything here you want to be done after automatic addition of controls for the data fields.
 
 #### *instance method* `dialog.GetData()`
-Default behavior: none
+Default behavior: none. Tell the dialog how to get data from the widget and set the value of the controls in the dialog.
 
 #### *instance method* `dialog.SetData()`
-Default behavior: none
+Default behavior: none. Tell the dialog how to get the value of the controls in the dialog and set the widget's data. If `Dialog.AUTO=True`, then you do not need to explicitly set data for the internal data specified by data fields.
 
 ### APIs
 `Dialog` has many methods for adding UI elements programmatically. They all have the kind of name `dialog.AddXXX`. To use them in your `dialog.Initialize` and `dialog.Finalize` methods, you only need a very basic understanding of how sizing and positioning of controls work in wxPython. Understanding the event system is not necessary. However, if you do, you can make highly interactive dialogs. Further, if you know how to make customized UI controls, you can make the dialog more powerful.
 
-All `dialog.AddXXX` methods return the controls added. To be able to get or set the value of the controls, you would need to call the corresponding methods. For example, to get the value of a text control:
-```python
-...
-def Initialize(Sizer):
-    self.Text = self.AddTextCtrl(Sizer, label="TextCtrl")
-
-def GetData():
-    self.Widget["TEXT"] = self.Text.GetValue()
-...
-```
+All `dialog.AddXXX` methods return the controls added. To be able to get or set the value of the controls, you would need to call the corresponding methods (see [[Example|class-reference#example-1]])
 
 `dialog.AddXXX` methods have the following common arguments:
 * `sizer=wx.Sizer` - The sizer in which controls are added. See [Sizers Overview](https://wxpython.org/Phoenix/docs/html/sizers_overview.html) for more details. Note that you do not need to add controls to the sizers manually, as `dialog.AddXXX` methods take care of it.
