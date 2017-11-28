@@ -246,12 +246,12 @@ dialog.AddListBox(sizer, label="", choices=(), selected=-1, width=-1,
 ```
 Add a list box for making a selection. `selected=int` is the index of the item selected. `-1` indicates no selection.
 
-#### *instance method* `dialog.AddFilePicker`
+#### *instance method* `dialog.AddPickerFile`
 ```python
-dialog.AddFilePicker(sizer, label="", value="", width=-1, mode="S",
-                     wildcard="All files (*.*)|*.*", style=0, onSelect=None)
+dialog.AddFilePicker(sizer, label="", value="", width=-1, width2=None, mode="L",
+                     wildcard="All files (*.*)|*.*", hint="", style=0, onSelect=None)
 ```
-Add a file picker. Use `mode="S"` for saving a file, or `mode="L"` for loading a file. 
+Add a file picker. Use `mode="S"` for saving file, or `mode="L"` for loading file. Use `width2` to change the width of the button for opening the load/save dialog, and `width` for the length of the textbox that shows the path.
 
 ### Example
 The following code gives a fully functional dialog that can set the widget data.
